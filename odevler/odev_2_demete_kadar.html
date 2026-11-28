@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödev 2 — Python Temelleri ve Demetler</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #172033; line-height: 1.48; max-width: 850px; margin: 0 auto; font-size: 10.5pt; }
+  header { border-bottom: 4px solid #2563eb; padding-bottom: 14px; margin-bottom: 18px; }
+  .eyebrow { color: #2563eb; font-weight: bold; text-transform: uppercase; letter-spacing: 1.5px; font-size: 9pt; }
+  h1 { margin: 5px 0 2px; font-size: 27pt; color: #10234a; }
+  .subtitle { color: #526078; margin: 0; font-size: 13pt; }
+  h2 { color: #1746a2; font-size: 15pt; margin: 20px 0 7px; border-bottom: 1px solid #d6deeb; padding-bottom: 4px; }
+  h3 { font-size: 11.5pt; margin: 12px 0 4px; color: #1d355d; }
+  p { margin: 5px 0 8px; }
+  ul, ol { margin: 5px 0 9px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; background: #f2f6fc; padding: 12px 14px; border-radius: 6px; margin: 14px 0; }
+  .box { background: #eef5ff; border-left: 4px solid #2563eb; padding: 9px 12px; margin: 10px 0; }
+  .warning { background: #fff8e7; border-left-color: #e5a000; }
+  .task { break-inside: avoid; page-break-inside: avoid; }
+  .points { float: right; color: #2563eb; font-weight: bold; }
+  code { font-family: Consolas, monospace; background: #f1f3f6; padding: 1px 4px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; background: #f5f7fa; border: 1px solid #dce3ed; padding: 8px 10px; white-space: pre-wrap; font-size: 9.5pt; }
+  .line { border-bottom: 1px solid #aeb8c8; height: 25px; }
+  footer { margin-top: 20px; border-top: 1px solid #d6deeb; padding-top: 8px; color: #667085; font-size: 9pt; }
+  @media print { body { max-width: none; } a { color: inherit; text-decoration: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Python Programlama • Öğrenci Çalışması</div>
+  <h1>ÖDEV 2</h1>
+  <p class="subtitle">Python Temelleri: Başlangıçtan Demetlere</p>
+</header>
+<div class="meta">
+  <div><strong>Ad Soyad:</strong> __________________________________</div>
+  <div><strong>Sınıf / Grup:</strong> ______________________________</div>
+  <div><strong>Teslim tarihi:</strong> ______________________________</div>
+  <div><strong>Toplam:</strong> 100 puan</div>
+</div>
+
+<h2>Ödevin amacı</h2>
+<p>Bu ödevde derste öğrendiğimiz Python konularını kullanarak küçük ve anlaşılır programlar yazacaksınız. Çalışma; ekrana çıktı verme, değişkenler ve veri tipleri, kullanıcıdan veri alma, metinler (string), temel/gömülü fonksiyonlar, listeler ve demetleri kapsar. Soruları sırayla çözün; her bölümde istenenleri kendi kodunuzla gerçekleştirin.</p>
+<div class="box"><strong>Kapsam:</strong> Ödev, derste demetlere (tuple) kadar işlenen konularla sınırlıdır. Koşullar, döngüler, sözlükler, kümeler ve fonksiyon tanımlama bu ödevde istenmiyor.</div>
+
+<h2>Çalışma ve teslim kuralları</h2>
+<ul>
+  <li>Çözümlerinizi <code>odev_2.py</code> adlı tek bir Python dosyasında hazırlayın. Her soruyu açıklayıcı bir yorum satırıyla ayırın.</li>
+  <li>Değişken adlarını anlamlı seçin; mümkün olduğunda küçük harf ve alt çizgi kullanın (ör. <code>urun_fiyati</code>).</li>
+  <li>Programı çalıştırıp deneyin. Hata alırsanız hata mesajını okuyup düzeltin; çalışmayan kodu teslim etmeyin.</li>
+  <li>İstenen çıktı biçimlerine ve sayıların birimlerine dikkat edin. Para tutarlarını uygun biçimde, örneğin iki ondalık basamakla gösterin.</li>
+  <li>Kodunuzu kendiniz yazın. Hazır çözümü kopyalamak yerine dersteki örneklerden yararlanıp ne yaptığınızı açıklayabilecek şekilde çalışın.</li>
+</ul>
+
+<h2>Sorular</h2>
+<section class="task">
+<h3>1. Kişisel tanıtım kartı <span class="points">10 puan</span></h3>
+<p>Değişkenler kullanarak adınızı, yaşınızı, yaşadığınız şehri ve Python öğrenme amacınızı saklayın. Bu bilgileri düzenli ve okunaklı bir tanıtım kartı olarak ekrana yazdırın.</p>
+<ul><li>En az bir <code>str</code>, bir <code>int</code> ve bir <code>bool</code> değişken kullanın.</li><li>Her değişkenin tipini <code>type()</code> ile ayrıca gösterin.</li><li>Çıktınızda en az bir f-string kullanın.</li></ul>
+</section>
+<section class="task">
+<h3>2. Kafe siparişi ve hesap fişi <span class="points">15 puan</span></h3>
+<p>Üç farklı ürün için ürün adı, birim fiyat ve adet bilgilerini değişkenlerde tutun. Her ürünün satır tutarını (fiyat × adet), ara toplamı, yüzde 10 indirim miktarını ve indirim sonrası ödenecek tutarı hesaplayın.</p>
+<ul><li>Hesaplamalarda sayısal veri tiplerini kullanın; metinleri sayılarla doğrudan birleştirmeyin.</li><li>Fişi başlık, ürün satırları ve toplam satırı olacak şekilde yazdırın.</li><li>Fiyatları iki ondalık basamakla gösterin; toplamı TL olarak belirtin.</li></ul>
+</section>
+<section class="task">
+<h3>3. Kullanıcıdan bilgi alma ve tip dönüşümü <span class="points">10 puan</span></h3>
+<p>Kullanıcıdan doğum yılını ve oda sıcaklığını alın. <code>input()</code> sonucunun metin olduğunu dikkate alarak uygun biçimde sayıya dönüştürün. 2026 yılını esas alıp yaklaşık yaşı hesaplayın; sıcaklığı Celsius'tan Fahrenheit'a dönüştürün. Sonuçları anlaşılır cümlelerle yazdırın.</p>
+<p><strong>Formül:</strong> Fahrenheit = Celsius × 9 / 5 + 32</p>
+<div class="box warning"><strong>Hatırlatma:</strong> Ondalıklı sıcaklık için <code>float()</code>, yıl için <code>int()</code> kullanın. Ondalık girişte nokta yazın (ör. 21.5).</div>
+</section>
+<section class="task">
+<h3>4. Metin düzenleyici <span class="points">15 puan</span></h3>
+<p>Kullanıcıdan ad ve soyadını tek satırda alın. Baştaki/sondaki boşlukları temizleyip metni uygun biçimde düzenleyin. Ardından aşağıdakileri ekrana yazdırın:</p>
+<ul><li>Düzenlenmiş ad soyad (ör. <code>title()</code> kullanabilirsiniz).</li><li>Karakter sayısı ve ilk/son karakter.</li><li>İlk üç karakter ve metnin tersten yazılışı.</li><li>Ad soyadın boşluklardan bölünmüş hali ve parçaları araya tire koyarak birleştirilmiş hali.</li></ul>
+<p>Metin indekslerinde saymanın 0'dan başladığını ve dilimlemede bitiş indeksinin dahil olmadığını göz önünde bulundurun. Orijinal metnin doğrudan karakterini değiştirmeye çalışmayın.</p>
+</section>
+<section class="task">
+<h3>5. Notlar üzerinde temel analiz <span class="points">15 puan</span></h3>
+<p>En az 6 adet ders notundan oluşan bir liste oluşturun. Listeyi kullanarak öğrenci/not sayısını, toplamı, ortalamayı, en yüksek ve en düşük notu hesaplayın. Notları küçükten büyüğe ve büyükten küçüğe sıralanmış biçimde gösterin.</p>
+<ul><li><code>len()</code>, <code>sum()</code>, <code>min()</code>, <code>max()</code> ve <code>sorted()</code> fonksiyonlarından yararlanın.</li><li>Ortalama değerini iki ondalık basamakla yazdırın.</li><li>Özgün listenin sıralama fonksiyonları sonrasında değişip değişmediğini ayrıca gösterin.</li></ul>
+</section>
+<section class="task">
+<h3>6. Alışveriş listesi işlemleri <span class="points">15 puan</span></h3>
+<p>Başlangıçta en az 4 ürün içeren bir alışveriş listesi hazırlayın. Sonra sırayla:</p>
+<ol><li>Listeye sona bir ürün ekleyin.</li><li>Listenin başına bir ürün ekleyin.</li><li>Birden fazla ürünü tek seferde ekleyin.</li><li>Listede bulunan bir ürünü silin.</li><li>Belirli bir indeksteki ürünü <code>pop()</code> ile çıkarıp çıkarılan ürünü yazdırın.</li><li>Listenin belirli bir indeksindeki ürünü değiştirin.</li><li>Ürün sayısını, seçtiğiniz ürünün listede olup olmadığını ve varsa kaç kez geçtiğini gösterin.</li></ol>
+<p>Son listeyi alfabetik sıralayın ve ekrana yazdırın. Ayrıca <code>append()</code> ile <code>extend()</code> arasındaki farkı birer cümleyle yorum olarak açıklayın.</p>
+</section>
+<section class="task">
+<h3>7. Kargo durakları: liste ve demet birlikte <span class="points">20 puan</span></h3>
+<p>Bir kargo rotası için her durağı <code>(durak_adi, x, y)</code> biçiminde bir demet olarak oluşturun. En az 4 duraktan oluşan bu demetleri bir listenin içinde saklayın. Örnek: <code>("Fırın", 2, 3)</code>.</p>
+<ul><li>Deponun koordinatını ayrıca bir demet olarak tanımlayın: <code>(0, 0)</code>.</li><li>Rotanın başına veya sonuna yeni bir durak ekleyin.</li><li>İlk durağın adını ve koordinatlarını demet açma (unpacking) kullanarak ayrı değişkenlere alın.</li><li>Depodan ilk durağa Manhattan mesafesini hesaplayın: <code>abs(x1 - x2) + abs(y1 - y2)</code>.</li><li>İlk ve son durağın bilgilerini, durak sayısını ve listenin ters çevrilmiş halindeki ilk durağı yazdırın.</li><li>Demetlerin elemanlarının değiştirilemediğini, fakat onları içeren listenin değiştirilebildiğini kendi örneğiniz üzerinden kısa bir yorumla belirtin.</li></ul>
+</section>
+
+<h2>Kısa değerlendirme / kontrol listesi</h2>
+<ul>
+  <li>☐ Dosya adı <code>odev_2.py</code> ve her sorunun başlığı yorumla belirtilmiş.</li>
+  <li>☐ Program çalıştırıldı; giriş istenen yerlerde farklı değerlerle denendi.</li>
+  <li>☐ String, sayı ve liste işlemlerinde doğru veri tipleri kullanıldı.</li>
+  <li>☐ Liste metotları ve demet açma doğru kullanıldı; demet ile liste arasındaki fark anlaşıldı.</li>
+  <li>☐ Çıktılar anlaşılır ve düzenli; kodda gereksiz/yanıltıcı değişken adları yok.</li>
+</ul>
+
+<h2>Kendini değerlendir</h2>
+<p>Bu ödevde en rahat yaptığım bölüm: ___________________________________________________________</p>
+<p>Zorlandığım konu ve sormak istediğim soru: ____________________________________________________</p>
+<footer>Python kursu • Ödev 2 • Konu sınırı: demetlere kadar işlenen dersler</footer>
+</body>
+</html>
